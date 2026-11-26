@@ -1,0 +1,1189 @@
+/* Style Utama - Arfan Coffee & Roastery */
+
+:root {
+  --arfan-espresso: #2C1E16;
+  --arfan-roast: #3E2A20;
+  --arfan-caramel: #C68B59;
+  --arfan-caramel-dark: #A86F40;
+  --arfan-cream: #FBF8F3;
+  --arfan-latte: #F3ECE1;
+  --arfan-text: #2B211B;
+  --arfan-muted: #6B5B50;
+  --arfan-white: #FFFFFF;
+  --arfan-border: #E5D9C8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.arfan_body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--arfan-cream);
+  color: var(--arfan-text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.arfan_container {
+  width: 92%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* Header & Navigasi */
+.arfan_navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(44, 30, 22, 0.88) 0%, rgba(36, 24, 17, 0.84) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.arfan_nav_wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 0;
+}
+
+.arfan_brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--arfan-white);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.arfan_brand_logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--arfan-latte);
+  border: 1.5px solid var(--arfan-caramel);
+  flex-shrink: 0;
+}
+
+.arfan_brand em {
+  color: var(--arfan-caramel);
+  font-style: italic;
+}
+
+.arfan_menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.arfan_liquid_pill {
+  position: absolute;
+  top: 0.32rem;
+  left: 0;
+  height: calc(100% - 0.64rem);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(198, 139, 89, 0.28) 50%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 6px 20px rgba(198, 139, 89, 0.26);
+  transition: transform 0.35s ease, width 0.35s ease;
+}
+
+.arfan_nav_link {
+  position: relative;
+  z-index: 2;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: #EAE0D5;
+  text-decoration: none;
+  font-size: 0.89rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.arfan_nav_link:hover,
+.arfan_nav_link.arfan_active {
+  color: var(--arfan-white);
+}
+
+.arfan_nav_link.arfan_active {
+  font-weight: 600;
+}
+
+.arfan_cart_trigger {
+  position: relative;
+  z-index: 2;
+  margin-left: 0.35rem;
+  background: linear-gradient(135deg, #D99B66 0%, #B87A48 100%);
+  color: var(--arfan-espresso);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.arfan_cart_trigger:hover {
+  filter: brightness(1.06);
+}
+
+.arfan_mobile_dock {
+  display: none;
+}
+
+/* Halaman SPA */
+#arfan_main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.arfan_page_view {
+  display: none;
+  flex: 1;
+  animation: arfanFadeIn 0.35s ease forwards;
+}
+
+.arfan_page_view.arfan_page_active {
+  display: block;
+}
+
+.arfan_hero_section.arfan_page_view.arfan_page_active {
+  display: flex;
+  align-items: center;
+}
+
+@keyframes arfanFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Section */
+.arfan_hero_section {
+  padding: 4.5rem 0;
+  background: linear-gradient(135deg, var(--arfan-espresso) 0%, var(--arfan-roast) 100%);
+  color: var(--arfan-white);
+}
+
+.arfan_hero_grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.arfan_badge {
+  display: inline-block;
+  background-color: rgba(198, 139, 89, 0.18);
+  color: var(--arfan-caramel);
+  border: 1px solid rgba(198, 139, 89, 0.45);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.arfan_hero_title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.arfan_hero_title span {
+  color: var(--arfan-caramel);
+}
+
+.arfan_hero_desc {
+  color: #DFD3C3;
+  font-size: 1.02rem;
+  margin-bottom: 1.8rem;
+}
+
+.arfan_hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.arfan_btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.arfan_btn_primary {
+  background-color: var(--arfan-caramel);
+  color: var(--arfan-espresso);
+}
+
+.arfan_btn_primary:hover {
+  background-color: #D79C6A;
+  transform: translateY(-2px);
+}
+
+.arfan_btn_outline {
+  background-color: transparent;
+  color: var(--arfan-white);
+  border: 1.5px solid var(--arfan-caramel);
+}
+
+.arfan_btn_outline:hover {
+  background-color: rgba(198, 139, 89, 0.15);
+}
+
+.arfan_btn_full {
+  width: 100%;
+  text-align: center;
+}
+
+.arfan_hero_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.arfan_stat_item strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--arfan-caramel);
+}
+
+.arfan_stat_item span {
+  font-size: 0.82rem;
+  color: #CBBBA8;
+}
+
+.arfan_hero_img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(198, 139, 89, 0.35);
+  display: block;
+}
+
+/* Section Umum */
+.arfan_section {
+  padding: 4.5rem 0;
+}
+
+.arfan_bg_cream {
+  background-color: var(--arfan-latte);
+}
+
+.arfan_bg_dark {
+  background-color: var(--arfan-espresso);
+}
+
+.arfan_section_head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 2.5rem;
+}
+
+.arfan_section_tag {
+  display: inline-block;
+  color: var(--arfan-caramel-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.arfan_tag_light {
+  color: var(--arfan-caramel);
+}
+
+.arfan_section_title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: var(--arfan-espresso);
+  margin-bottom: 0.7rem;
+}
+
+.arfan_text_light {
+  color: var(--arfan-white);
+}
+
+.arfan_section_sub {
+  color: var(--arfan-muted);
+  font-size: 0.98rem;
+}
+
+.arfan_text_muted_light {
+  color: #D7C8B6;
+}
+
+/* Tentang Kami */
+.arfan_about_grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.arfan_about_img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(44, 30, 22, 0.15);
+  display: block;
+}
+
+.arfan_paragraph {
+  margin-bottom: 1rem;
+  color: var(--arfan-text);
+}
+
+.arfan_feature_list {
+  list-style: none;
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.arfan_feature_item {
+  font-weight: 500;
+  color: var(--arfan-espresso);
+}
+
+/* Daftar Menu */
+.arfan_filter_bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.2rem;
+}
+
+.arfan_filter_btn {
+  background-color: var(--arfan-white);
+  color: var(--arfan-espresso);
+  border: 1px solid var(--arfan-border);
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arfan_filter_btn:hover,
+.arfan_filter_btn.arfan_active {
+  background-color: var(--arfan-espresso);
+  color: var(--arfan-white);
+  border-color: var(--arfan-espresso);
+}
+
+.arfan_menu_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+
+.arfan_menu_card {
+  background-color: var(--arfan-white);
+  border: 1px solid var(--arfan-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.arfan_menu_card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(44, 30, 22, 0.1);
+}
+
+.arfan_menu_img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.arfan_menu_body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.arfan_menu_cat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--arfan-caramel-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+}
+
+.arfan_menu_title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  margin-bottom: 0.45rem;
+  color: var(--arfan-espresso);
+}
+
+.arfan_menu_desc {
+  font-size: 0.88rem;
+  color: var(--arfan-muted);
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.arfan_menu_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--arfan-border);
+}
+
+.arfan_menu_price {
+  font-weight: 700;
+  color: var(--arfan-espresso);
+  font-size: 1rem;
+}
+
+.arfan_add_btn {
+  background-color: var(--arfan-espresso);
+  color: var(--arfan-white);
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.arfan_add_btn:hover {
+  background-color: var(--arfan-caramel-dark);
+}
+
+/* Promo */
+.arfan_promo_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.6rem;
+}
+
+.arfan_promo_card {
+  background-color: var(--arfan-roast);
+  border: 1px solid rgba(198, 139, 89, 0.35);
+  border-radius: 14px;
+  padding: 1.75rem;
+  color: var(--arfan-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.arfan_promo_badge {
+  align-self: flex-start;
+  background-color: var(--arfan-caramel);
+  color: var(--arfan-espresso);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.arfan_promo_title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.arfan_promo_desc {
+  color: #D7C8B6;
+  font-size: 0.92rem;
+  margin-bottom: 1.4rem;
+  flex: 1;
+}
+
+.arfan_promo_code_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px dashed var(--arfan-caramel);
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+}
+
+.arfan_code_text {
+  font-weight: 700;
+  color: var(--arfan-caramel);
+  letter-spacing: 0.08em;
+}
+
+.arfan_copy_btn {
+  background-color: var(--arfan-caramel);
+  color: var(--arfan-espresso);
+  border: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Galeri */
+.arfan_gallery_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.4rem;
+}
+
+.arfan_gallery_item {
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(44, 30, 22, 0.12);
+}
+
+.arfan_gallery_img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.arfan_gallery_item:hover .arfan_gallery_img {
+  transform: scale(1.05);
+}
+
+.arfan_gallery_caption {
+  background-color: var(--arfan-espresso);
+  color: var(--arfan-white);
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Form Reservasi & Kontak */
+.arfan_events_grid,
+.arfan_contact_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.8rem;
+  align-items: start;
+}
+
+.arfan_event_schedule {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.arfan_schedule_card {
+  background-color: var(--arfan-latte);
+  border-left: 4px solid var(--arfan-caramel);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+}
+
+.arfan_schedule_card strong {
+  display: block;
+  color: var(--arfan-espresso);
+  margin-bottom: 0.2rem;
+}
+
+.arfan_schedule_card span {
+  font-size: 0.9rem;
+  color: var(--arfan-muted);
+}
+
+.arfan_contact_list {
+  list-style: none;
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.arfan_contact_item {
+  font-size: 0.95rem;
+}
+
+.arfan_card_form {
+  background-color: var(--arfan-white);
+  border: 1px solid var(--arfan-border);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 10px 26px rgba(44, 30, 22, 0.07);
+}
+
+.arfan_form_heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  margin-bottom: 1.2rem;
+  color: var(--arfan-espresso);
+}
+
+.arfan_form_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.arfan_form_group {
+  margin-bottom: 1rem;
+}
+
+.arfan_label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--arfan-espresso);
+}
+
+.arfan_input,
+.arfan_textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--arfan-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background-color: var(--arfan-cream);
+}
+
+.arfan_input:focus,
+.arfan_textarea:focus {
+  outline: none;
+  border-color: var(--arfan-caramel);
+  background-color: var(--arfan-white);
+}
+
+.arfan_feedback_msg {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2E6F40;
+}
+
+/* Footer */
+.arfan_footer {
+  background-color: var(--arfan-espresso);
+  color: #D7C8B6;
+  padding: 1.8rem 0;
+}
+
+.arfan_footer_wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arfan_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.arfan_footer_link {
+  color: #D7C8B6;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.arfan_footer_link:hover {
+  color: var(--arfan-caramel);
+}
+
+/* Modal & Lightbox */
+.arfan_modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(20, 12, 8, 0.75);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.arfan_modal.arfan_open {
+  display: flex;
+}
+
+.arfan_modal_box {
+  background-color: var(--arfan-white);
+  width: 100%;
+  max-width: 460px;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.arfan_modal_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--arfan-border);
+  margin-bottom: 1rem;
+}
+
+.arfan_close_btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--arfan-espresso);
+}
+
+.arfan_cart_items {
+  max-height: 260px;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.arfan_cart_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--arfan-cream);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+}
+
+.arfan_cart_total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--arfan-border);
+}
+
+.arfan_lightbox_box {
+  position: relative;
+  max-width: 760px;
+  width: 100%;
+  max-height: 90vh;
+  background-color: var(--arfan-espresso);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.arfan_lightbox_close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--arfan-white);
+  background: rgba(20, 12, 8, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.arfan_lightbox_close:hover {
+  background-color: var(--arfan-caramel);
+  color: var(--arfan-espresso);
+}
+
+.arfan_lightbox_img {
+  width: 100%;
+  max-height: calc(90vh - 54px);
+  object-fit: contain;
+  background-color: #140C08;
+  display: block;
+}
+
+.arfan_lightbox_caption {
+  color: var(--arfan-white);
+  padding: 0.9rem 1.2rem;
+  text-align: center;
+}
+
+/* Notifikasi Toast */
+.arfan_toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--arfan-espresso);
+  color: var(--arfan-white);
+  border-left: 4px solid var(--arfan-caramel);
+  padding: 0.85rem 1.2rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 3000;
+}
+
+.arfan_toast.arfan_show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsif Tablet & Mobile */
+@media (max-width: 980px) {
+  .arfan_navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(38, 25, 18, 0.96);
+  }
+
+  .arfan_nav_wrap {
+    justify-content: center;
+    padding: 0.65rem 0;
+  }
+
+  .arfan_brand {
+    font-size: 1.15rem;
+    gap: 0.55rem;
+  }
+
+  .arfan_brand_logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .arfan_mobile_dock {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1500;
+    padding: 0 0.75rem;
+    pointer-events: none;
+  }
+
+  .arfan_mobile_dock .arfan_menu {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 620px;
+    padding: 0.34rem;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: linear-gradient(180deg, rgba(44, 30, 22, 0.92) 0%, rgba(26, 17, 12, 0.92) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+
+  .arfan_mobile_dock .arfan_menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .arfan_liquid_pill {
+    top: 0.34rem;
+    height: calc(100% - 0.68rem);
+  }
+
+  .arfan_nav_link {
+    flex: 0 0 auto;
+    padding: 0.44rem 0.88rem;
+    font-size: 0.83rem;
+  }
+
+  .arfan_cart_trigger {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 0.46rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .arfan_footer {
+    padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .arfan_toast {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 860px) {
+  .arfan_container {
+    width: 93%;
+  }
+
+  .arfan_hero_section {
+    padding: 2.2rem 0 2.8rem;
+  }
+
+  .arfan_hero_grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .arfan_hero_visual {
+    order: -1;
+  }
+
+  .arfan_hero_img {
+    max-height: 270px;
+    object-fit: cover;
+  }
+
+  .arfan_hero_title {
+    font-size: 1.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .arfan_hero_desc {
+    font-size: 0.94rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .arfan_hero_actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .arfan_hero_actions .arfan_btn {
+    text-align: center;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .arfan_hero_stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding-top: 1.15rem;
+    text-align: center;
+  }
+
+  .arfan_stat_item strong {
+    font-size: 1.02rem;
+  }
+
+  .arfan_stat_item span {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    display: block;
+  }
+
+  .arfan_section {
+    padding: 2.8rem 0;
+  }
+
+  .arfan_section_head {
+    margin-bottom: 1.75rem;
+  }
+
+  .arfan_section_title {
+    font-size: 1.55rem;
+  }
+
+  .arfan_about_grid,
+  .arfan_events_grid,
+  .arfan_contact_grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .arfan_about_img {
+    max-height: 250px;
+    object-fit: cover;
+  }
+
+  .arfan_filter_bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .arfan_filter_bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .arfan_filter_btn {
+    flex: 0 0 auto;
+    padding: 0.48rem 1rem;
+    font-size: 0.83rem;
+  }
+
+  .arfan_menu_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .arfan_menu_img {
+    height: 135px;
+  }
+
+  .arfan_menu_body {
+    padding: 0.85rem;
+  }
+
+  .arfan_menu_cat {
+    font-size: 0.66rem;
+  }
+
+  .arfan_menu_title {
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  .arfan_menu_desc {
+    font-size: 0.79rem;
+    line-height: 1.45;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .arfan_menu_footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+  }
+
+  .arfan_menu_price {
+    font-size: 0.9rem;
+  }
+
+  .arfan_add_btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .arfan_gallery_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .arfan_gallery_img {
+    height: 150px;
+  }
+
+  .arfan_gallery_caption {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .arfan_promo_grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .arfan_promo_card,
+  .arfan_card_form {
+    padding: 1.35rem;
+  }
+
+  .arfan_form_row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .arfan_footer_wrap {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .arfan_footer_links {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .arfan_toast {
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .arfan_menu_grid,
+  .arfan_gallery_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arfan_hero_actions {
+    grid-template-columns: 1fr;
+  }
+}
