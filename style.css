@@ -1,4 +1,7 @@
-/* Style Utama - Arfan Coffee & Roastery */
+/* ==========================================================================
+   Style Utama - Arfan Coffee & Roastery
+   Konvensi penamaan: awalan ID #arfan_ dan class .arfan_
+   ========================================================================== */
 
 :root {
   --arfan-espresso: #2C1E16;
@@ -11,9 +14,14 @@
   --arfan-muted: #6B5B50;
   --arfan-white: #FFFFFF;
   --arfan-border: #E5D9C8;
+  --arfan-success: #2E6F40;
+  --arfan-overlay: rgba(20, 12, 8, 0.75);
 }
 
-* {
+/* Reset & Base */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -40,7 +48,9 @@ html {
   margin: 0 auto;
 }
 
-/* Header & Navigasi */
+/* ==========================================================================
+   1. Header & Navigasi
+   ========================================================================== */
 .arfan_navbar {
   position: sticky;
   top: 0;
@@ -166,7 +176,9 @@ html {
   display: none;
 }
 
-/* Halaman SPA */
+/* ==========================================================================
+   2. Struktur Halaman SPA & Komponen Umum
+   ========================================================================== */
 #arfan_main {
   flex: 1;
   display: flex;
@@ -199,122 +211,6 @@ html {
   }
 }
 
-/* Hero Section */
-.arfan_hero_section {
-  padding: 4.5rem 0;
-  background: linear-gradient(135deg, var(--arfan-espresso) 0%, var(--arfan-roast) 100%);
-  color: var(--arfan-white);
-}
-
-.arfan_hero_grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.arfan_badge {
-  display: inline-block;
-  background-color: rgba(198, 139, 89, 0.18);
-  color: var(--arfan-caramel);
-  border: 1px solid rgba(198, 139, 89, 0.45);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  margin-bottom: 1rem;
-}
-
-.arfan_hero_title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
-  line-height: 1.2;
-  margin-bottom: 1.2rem;
-}
-
-.arfan_hero_title span {
-  color: var(--arfan-caramel);
-}
-
-.arfan_hero_desc {
-  color: #DFD3C3;
-  font-size: 1.02rem;
-  margin-bottom: 1.8rem;
-}
-
-.arfan_hero_actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.2rem;
-}
-
-.arfan_btn {
-  display: inline-block;
-  padding: 0.8rem 1.6rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.arfan_btn_primary {
-  background-color: var(--arfan-caramel);
-  color: var(--arfan-espresso);
-}
-
-.arfan_btn_primary:hover {
-  background-color: #D79C6A;
-  transform: translateY(-2px);
-}
-
-.arfan_btn_outline {
-  background-color: transparent;
-  color: var(--arfan-white);
-  border: 1.5px solid var(--arfan-caramel);
-}
-
-.arfan_btn_outline:hover {
-  background-color: rgba(198, 139, 89, 0.15);
-}
-
-.arfan_btn_full {
-  width: 100%;
-  text-align: center;
-}
-
-.arfan_hero_stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.arfan_stat_item strong {
-  display: block;
-  font-size: 1.2rem;
-  color: var(--arfan-caramel);
-}
-
-.arfan_stat_item span {
-  font-size: 0.82rem;
-  color: #CBBBA8;
-}
-
-.arfan_hero_img {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-  border: 2px solid rgba(198, 139, 89, 0.35);
-  display: block;
-}
-
-/* Section Umum */
 .arfan_section {
   padding: 4.5rem 0;
 }
@@ -366,7 +262,131 @@ html {
   color: #D7C8B6;
 }
 
-/* Tentang Kami */
+.arfan_paragraph {
+  margin-bottom: 1rem;
+  color: var(--arfan-text);
+}
+
+.arfan_btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.arfan_btn_primary {
+  background-color: var(--arfan-caramel);
+  color: var(--arfan-espresso);
+}
+
+.arfan_btn_primary:hover {
+  background-color: #D79C6A;
+  transform: translateY(-2px);
+}
+
+.arfan_btn_outline {
+  background-color: transparent;
+  color: var(--arfan-white);
+  border: 1.5px solid var(--arfan-caramel);
+}
+
+.arfan_btn_outline:hover {
+  background-color: rgba(198, 139, 89, 0.15);
+}
+
+.arfan_btn_full {
+  width: 100%;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. Beranda (Hero)
+   ========================================================================== */
+.arfan_hero_section {
+  padding: 4.5rem 0;
+  background: linear-gradient(135deg, var(--arfan-espresso) 0%, var(--arfan-roast) 100%);
+  color: var(--arfan-white);
+}
+
+.arfan_hero_grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.arfan_badge {
+  display: inline-block;
+  background-color: rgba(198, 139, 89, 0.18);
+  color: var(--arfan-caramel);
+  border: 1px solid rgba(198, 139, 89, 0.45);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.arfan_hero_title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.arfan_hero_title span {
+  color: var(--arfan-caramel);
+}
+
+.arfan_hero_desc {
+  color: #DFD3C3;
+  font-size: 1.02rem;
+  margin-bottom: 1.8rem;
+}
+
+.arfan_hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.arfan_hero_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.arfan_stat_item strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--arfan-caramel);
+}
+
+.arfan_stat_item span {
+  font-size: 0.82rem;
+  color: #CBBBA8;
+}
+
+.arfan_hero_img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(198, 139, 89, 0.35);
+  display: block;
+}
+
+/* ==========================================================================
+   4. Tentang Kami
+   ========================================================================== */
 .arfan_about_grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -381,11 +401,6 @@ html {
   display: block;
 }
 
-.arfan_paragraph {
-  margin-bottom: 1rem;
-  color: var(--arfan-text);
-}
-
 .arfan_feature_list {
   list-style: none;
   margin-top: 1.2rem;
@@ -398,7 +413,9 @@ html {
   color: var(--arfan-espresso);
 }
 
-/* Daftar Menu */
+/* ==========================================================================
+   5. Daftar Menu & Kartu Produk
+   ========================================================================== */
 .arfan_filter_bar {
   display: flex;
   flex-wrap: wrap;
@@ -514,7 +531,9 @@ html {
   background-color: var(--arfan-caramel-dark);
 }
 
-/* Promo */
+/* ==========================================================================
+   6. Promo
+   ========================================================================== */
 .arfan_promo_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -582,7 +601,9 @@ html {
   cursor: pointer;
 }
 
-/* Galeri */
+/* ==========================================================================
+   7. Galeri
+   ========================================================================== */
 .arfan_gallery_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -616,7 +637,9 @@ html {
   font-weight: 600;
 }
 
-/* Form Reservasi & Kontak */
+/* ==========================================================================
+   8. Form Reservasi & Kontak
+   ========================================================================== */
 .arfan_events_grid,
 .arfan_contact_grid {
   display: grid;
@@ -715,10 +738,12 @@ html {
   margin-top: 0.85rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #2E6F40;
+  color: var(--arfan-success);
 }
 
-/* Footer */
+/* ==========================================================================
+   9. Footer, Modal, Lightbox & Toast
+   ========================================================================== */
 .arfan_footer {
   background-color: var(--arfan-espresso);
   color: #D7C8B6;
@@ -749,13 +774,12 @@ html {
   color: var(--arfan-caramel);
 }
 
-/* Modal & Lightbox */
 .arfan_modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background-color: rgba(20, 12, 8, 0.75);
+  background-color: var(--arfan-overlay);
   align-items: center;
   justify-content: center;
   padding: 1rem;
@@ -805,6 +829,16 @@ html {
   background-color: var(--arfan-cream);
   padding: 0.65rem 0.85rem;
   border-radius: 8px;
+}
+
+.arfan_cart_meta {
+  font-size: 0.84rem;
+  color: var(--arfan-muted);
+}
+
+.arfan_cart_empty {
+  text-align: center;
+  color: var(--arfan-muted);
 }
 
 .arfan_cart_total {
@@ -868,7 +902,6 @@ html {
   text-align: center;
 }
 
-/* Notifikasi Toast */
 .arfan_toast {
   position: fixed;
   bottom: 1.5rem;
@@ -891,7 +924,9 @@ html {
   transform: translateY(0);
 }
 
-/* Responsif Tablet & Mobile */
+/* ==========================================================================
+   10. Responsif Tablet & Mobile
+   ========================================================================== */
 @media (max-width: 980px) {
   .arfan_navbar {
     backdrop-filter: none;

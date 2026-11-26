@@ -1,4 +1,7 @@
-// Data menu Arfan Coffee & Roastery
+/* ==========================================================================
+   Logika Interaktif - Arfan Coffee & Roastery
+   ========================================================================== */
+
 const arfanMenuData = [
   {
     id: 1,
@@ -94,9 +97,13 @@ function arfanShowToast(pesan) {
   }, 2800);
 }
 
-// Render kartu menu berdasarkan kategori
+/* --------------------------------------------------------------------------
+   Render & Filter Menu
+   -------------------------------------------------------------------------- */
 function arfanRenderMenu(filterCategory = "all") {
   const grid = document.getElementById("arfan_menu_grid");
+  if (!grid) return;
+
   const list =
     filterCategory === "all"
       ? arfanMenuData
@@ -113,7 +120,7 @@ function arfanRenderMenu(filterCategory = "all") {
           <p class="arfan_menu_desc">${item.desc}</p>
           <div class="arfan_menu_footer">
             <span class="arfan_menu_price">${arfanFormatRupiah(item.price)}</span>
-            <button type="button" class="arfan_add_btn" onclick="arfanAddToCart(${item.id})">+ Tambah</button>
+            <button type="button" class="arfan_add_btn" data-add-id="${item.id}">+ Tambah</button>
           </div>
         </div>
       </article>
@@ -122,7 +129,9 @@ function arfanRenderMenu(filterCategory = "all") {
     .join("");
 }
 
-// Kelola keranjang pesanan
+/* --------------------------------------------------------------------------
+   Keranjang Pesanan
+   -------------------------------------------------------------------------- */
 function arfanAddToCart(id) {
   const menuItem = arfanMenuData.find((item) => item.id === id);
   if (!menuItem) return;
@@ -147,6 +156,7 @@ function arfanUpdateCartUI() {
   const countEl = document.getElementById("arfan_cart_count");
   const itemsEl = document.getElementById("arfan_cart_items");
   const totalEl = document.getElementById("arfan_cart_total_price");
+  if (!countEl || !itemsEl || !totalEl) return;
 
   const totalQty = arfanCart.reduce((total, item) => total + item.qty, 0);
   const totalPrice = arfanCart.reduce((total, item) => total + item.price * item.qty, 0);
@@ -155,7 +165,7 @@ function arfanUpdateCartUI() {
   totalEl.textContent = arfanFormatRupiah(totalPrice);
 
   if (arfanCart.length === 0) {
-    itemsEl.innerHTML = '<p style="text-align:center;color:#6B5B50;">Belum ada menu yang dipilih.</p>';
+    itemsEl.innerHTML = '<p class="arfan_cart_empty">Belum ada menu yang dipilih.</p>';
     return;
   }
 
@@ -165,16 +175,18 @@ function arfanUpdateCartUI() {
       <div class="arfan_cart_row">
         <div>
           <strong>${item.name}</strong>
-          <div style="font-size:0.84rem;color:#6B5B50;">${item.qty}x &bull; ${arfanFormatRupiah(item.price * item.qty)}</div>
+          <div class="arfan_cart_meta">${item.qty}x &bull; ${arfanFormatRupiah(item.price * item.qty)}</div>
         </div>
-        <button type="button" class="arfan_add_btn" onclick="arfanRemoveFromCart(${item.id})">Hapus</button>
+        <button type="button" class="arfan_add_btn" data-remove-id="${item.id}">Hapus</button>
       </div>
     `
     )
     .join("");
 }
 
-// Atur posisi navbar (header di desktop, bottom dock di mobile)
+/* --------------------------------------------------------------------------
+   Navigasi SPA & Indikator Aktif
+   -------------------------------------------------------------------------- */
 function arfanUpdateNavPosition() {
   const navMenu = document.getElementById("arfan_nav_menu");
   const navWrap = document.querySelector(".arfan_nav_wrap");
@@ -190,7 +202,6 @@ function arfanUpdateNavPosition() {
   }
 }
 
-// Geser indikator aktif pada navigasi
 function arfanMovePill(activeLink) {
   const pill = document.getElementById("arfan_liquid_pill");
   const navMenu = document.getElementById("arfan_nav_menu");
@@ -208,7 +219,6 @@ function arfanMovePill(activeLink) {
   }
 }
 
-// Navigasi antar bagian halaman (SPA)
 function arfanSwitchPage(pageId, updateHash = true) {
   const targetId = validPages.includes(pageId) ? pageId : "arfan_home";
 
@@ -231,10 +241,35 @@ function arfanSwitchPage(pageId, updateHash = true) {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Inisialisasi Event Listener
+   -------------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
   arfanRenderMenu("all");
   arfanUpdateCartUI();
 
+  // Delegasi klik tambah & hapus item keranjang
+  const menuGrid = document.getElementById("arfan_menu_grid");
+  if (menuGrid) {
+    menuGrid.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add-id]");
+      if (addBtn) {
+        arfanAddToCart(Number(addBtn.dataset.addId));
+      }
+    });
+  }
+
+  const cartItemsContainer = document.getElementById("arfan_cart_items");
+  if (cartItemsContainer) {
+    cartItemsContainer.addEventListener("click", (e) => {
+      const removeBtn = e.target.closest("[data-remove-id]");
+      if (removeBtn) {
+        arfanRemoveFromCart(Number(removeBtn.dataset.removeId));
+      }
+    });
+  }
+
+  // Navigasi SPA
   document.querySelectorAll("[data-page]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
@@ -275,19 +310,20 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".arfan_copy_btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const code = btn.dataset.code;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(code);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
       }
       arfanShowToast(`Kode promo "${code}" berhasil disalin!`);
     });
   });
 
-  // Preview galeri (Lightbox)
+  // Modal Lightbox Galeri
   const lightbox = document.getElementById("arfan_lightbox");
   const lightboxImg = document.getElementById("arfan_lightbox_img");
   const lightboxCaption = document.getElementById("arfan_lightbox_caption");
 
   const closeLightbox = () => {
+    if (!lightbox) return;
     lightbox.classList.remove("arfan_open");
     lightbox.setAttribute("aria-hidden", "true");
   };
@@ -296,6 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", () => {
       const img = item.querySelector("img");
       const caption = item.querySelector("figcaption");
+      if (!img || !caption || !lightbox || !lightboxImg || !lightboxCaption) return;
+
       lightboxImg.src = img.src;
       lightboxCaption.textContent = caption.textContent;
       lightbox.classList.add("arfan_open");
@@ -303,36 +341,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("arfan_close_lightbox").addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
+  document.getElementById("arfan_close_lightbox")?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
 
-  // Modal keranjang pesanan
+  // Modal Keranjang Pesanan
   const cartModal = document.getElementById("arfan_cart_modal");
   const closeCart = () => {
+    if (!cartModal) return;
     cartModal.classList.remove("arfan_open");
     cartModal.setAttribute("aria-hidden", "true");
   };
 
-  document.getElementById("arfan_cart_btn").addEventListener("click", () => {
+  document.getElementById("arfan_cart_btn")?.addEventListener("click", () => {
+    if (!cartModal) return;
     cartModal.classList.add("arfan_open");
     cartModal.setAttribute("aria-hidden", "false");
   });
 
-  document.getElementById("arfan_close_cart").addEventListener("click", closeCart);
-  cartModal.addEventListener("click", (e) => {
+  document.getElementById("arfan_close_cart")?.addEventListener("click", closeCart);
+  cartModal?.addEventListener("click", (e) => {
     if (e.target === cartModal) closeCart();
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (lightbox.classList.contains("arfan_open")) closeLightbox();
-      if (cartModal.classList.contains("arfan_open")) closeCart();
+      if (lightbox?.classList.contains("arfan_open")) closeLightbox();
+      if (cartModal?.classList.contains("arfan_open")) closeCart();
     }
   });
 
-  document.getElementById("arfan_checkout_btn").addEventListener("click", () => {
+  document.getElementById("arfan_checkout_btn")?.addEventListener("click", () => {
     if (arfanCart.length === 0) {
       arfanShowToast("Silakan pilih minimal 1 menu terlebih dahulu.");
       return;
@@ -343,26 +383,30 @@ document.addEventListener("DOMContentLoaded", () => {
     arfanShowToast("Pesanan berhasil dikirim ke meja barista!");
   });
 
-  // Form reservasi meja
-  document.getElementById("arfan_booking_form").addEventListener("submit", (e) => {
+  // Form Reservasi Meja
+  document.getElementById("arfan_booking_form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const nama = document.getElementById("arfan_book_name").value;
-    const tanggal = document.getElementById("arfan_book_date").value;
-    const tamu = document.getElementById("arfan_book_guests").value;
+    const nama = document.getElementById("arfan_book_name")?.value || "";
+    const tanggal = document.getElementById("arfan_book_date")?.value || "";
+    const tamu = document.getElementById("arfan_book_guests")?.value || "";
+    const feedback = document.getElementById("arfan_booking_feedback");
 
-    document.getElementById("arfan_booking_feedback").textContent =
-      `Terima kasih ${nama}! Reservasi meja untuk ${tamu} pada tanggal ${tanggal} telah tercatat.`;
+    if (feedback) {
+      feedback.textContent = `Terima kasih ${nama}! Reservasi meja untuk ${tamu} pada tanggal ${tanggal} telah tercatat.`;
+    }
     e.target.reset();
     arfanShowToast("Reservasi meja berhasil dikonfirmasi!");
   });
 
-  // Form kontak pengunjung
-  document.getElementById("arfan_contact_form").addEventListener("submit", (e) => {
+  // Form Kontak Pengunjung
+  document.getElementById("arfan_contact_form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const nama = document.getElementById("arfan_contact_name").value;
+    const nama = document.getElementById("arfan_contact_name")?.value || "";
+    const feedback = document.getElementById("arfan_contact_feedback");
 
-    document.getElementById("arfan_contact_feedback").textContent =
-      `Pesan dari ${nama} berhasil terkirim kepada pemilik Arfan Coffee & Roastery. Terima kasih!`;
+    if (feedback) {
+      feedback.textContent = `Pesan dari ${nama} berhasil terkirim kepada pemilik Arfan Coffee & Roastery. Terima kasih!`;
+    }
     e.target.reset();
     arfanShowToast("Pesan Anda telah terkirim ke pemilik kafe!");
   });

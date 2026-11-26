@@ -7,11 +7,14 @@
   <link rel="icon" type="image/png" href="images/logo-arfan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="arfan_body">
-
+  <!-- Header & Navigasi -->
   <header id="arfan_header" class="arfan_navbar">
     <div class="arfan_container arfan_nav_wrap">
       <a href="#arfan_home" class="arfan_brand" data-page="arfan_home">
@@ -29,20 +32,25 @@
         <a href="#arfan_events" class="arfan_nav_link" data-page="arfan_events">Reservasi</a>
         <a href="#arfan_contact" class="arfan_nav_link" data-page="arfan_contact">Kontak</a>
         <button id="arfan_cart_btn" class="arfan_cart_trigger" type="button">
-          🛒 Pesanan (<span id="arfan_cart_count">0</span>)
+          Pesanan (<span id="arfan_cart_count">0</span>)
         </button>
       </nav>
     </div>
   </header>
 
+  <!-- Konten Utama 7 Bagian SPA -->
   <main id="arfan_main">
+    <!-- 1. Beranda -->
     <section id="arfan_home" class="arfan_hero_section arfan_page_view arfan_page_active">
       <div class="arfan_container arfan_hero_grid">
         <div class="arfan_hero_content">
           <span class="arfan_badge">MICRO-ROASTERY &amp; ARTISANAL COFFEE</span>
-          <h1 class="arfan_hero_title">Secangkir Hangat dari Sangraian Terbaik <span>Arfan Coffee &amp; Roastery</span></h1>
+          <h1 class="arfan_hero_title">
+            Secangkir Hangat dari Sangraian Terbaik <span>Arfan Coffee &amp; Roastery</span>
+          </h1>
           <p class="arfan_hero_desc">
-            Kami menyangrai biji kopi pilihan Nusantara secara presisi setiap pekan dan menyeduhnya dengan sepenuh hati untuk menemani waktu kerja, diskusi, maupun istirahat Anda.
+            Kami menyangrai biji kopi pilihan Nusantara secara presisi setiap pekan dan menyeduhnya dengan sepenuh hati
+            untuk menemani waktu kerja, diskusi, maupun istirahat Anda.
           </p>
           <div class="arfan_hero_actions">
             <a href="#arfan_menu" class="arfan_btn arfan_btn_primary" data-page="arfan_menu">Jelajahi Menu</a>
@@ -63,35 +71,41 @@
             </div>
           </div>
         </div>
+
         <div class="arfan_hero_visual">
           <img src="images/hero-cafe.jpg" alt="Suasana Arfan Coffee &amp; Roastery" class="arfan_hero_img" />
         </div>
       </div>
     </section>
 
+    <!-- 2. Tentang Kami -->
     <section id="arfan_about" class="arfan_section arfan_page_view arfan_bg_cream">
       <div class="arfan_container arfan_about_grid">
         <div class="arfan_about_media">
           <img src="images/about-roastery.jpg" alt="Mesin Sangrai Arfan Coffee &amp; Roastery" class="arfan_about_img" />
         </div>
+
         <div class="arfan_about_text">
           <span class="arfan_section_tag">TENTANG KAMI</span>
           <h2 class="arfan_section_title">Merawat Karakter Asli Biji Kopi Nusantara</h2>
           <p class="arfan_paragraph">
-            Berawal dari kecintaan terhadap proses sangrai skala kecil, <strong>Arfan Coffee &amp; Roastery</strong> hadir sebagai ruang singgah yang memadukan kejujuran rasa kopi spesialti dengan kenyamanan ruang komunal.
+            Berawal dari kecintaan terhadap proses sangrai skala kecil, <strong>Arfan Coffee &amp; Roastery</strong> hadir
+            sebagai ruang singgah yang memadukan kejujuran rasa kopi spesialti dengan kenyamanan ruang komunal.
           </p>
           <p class="arfan_paragraph">
-            Setiap batch biji kopi dari Aceh Gayo, Ciwidey, hingga Kintamani kami sangrai sendiri untuk menjaga kesegaran aroma serta karakter rasa alaminya sebelum sampai ke cangkir Anda.
+            Setiap batch biji kopi dari Aceh Gayo, Ciwidey, hingga Kintamani kami sangrai sendiri untuk menjaga kesegaran
+            aroma serta karakter rasa alaminya sebelum sampai ke cangkir Anda.
           </p>
           <ul class="arfan_feature_list">
-            <li class="arfan_feature_item">✔ Biji kopi segar hasil sangraian mingguan (<em>freshly roasted</em>).</li>
-            <li class="arfan_feature_item">✔ Bar seduh manual interaktif untuk eksplorasi karakter rasa.</li>
-            <li class="arfan_feature_item">✔ Ruang kerja nyaman dengan Wi-Fi cepat dan stopkontak merata.</li>
+            <li class="arfan_feature_item">&#10003; Biji kopi segar hasil sangraian mingguan (<em>freshly roasted</em>).</li>
+            <li class="arfan_feature_item">&#10003; Bar seduh manual interaktif untuk eksplorasi karakter rasa.</li>
+            <li class="arfan_feature_item">&#10003; Ruang kerja nyaman dengan Wi-Fi cepat dan stopkontak merata.</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <!-- 3. Menu -->
     <section id="arfan_menu" class="arfan_section arfan_page_view">
       <div class="arfan_container">
         <div class="arfan_section_head">
@@ -100,7 +114,7 @@
           <p class="arfan_section_sub">Pilih kategori menu di bawah ini dan tambahkan ke daftar pesanan Anda.</p>
         </div>
 
-        <div class="arfan_filter_bar" id="arfan_filter_bar">
+        <div id="arfan_filter_bar" class="arfan_filter_bar">
           <button type="button" class="arfan_filter_btn arfan_active" data-category="all">Semua Menu</button>
           <button type="button" class="arfan_filter_btn" data-category="coffee">Kopi &amp; Espresso</button>
           <button type="button" class="arfan_filter_btn" data-category="non-coffee">Non-Kopi</button>
@@ -111,19 +125,24 @@
       </div>
     </section>
 
+    <!-- 4. Promo -->
     <section id="arfan_promo" class="arfan_section arfan_page_view arfan_bg_dark">
       <div class="arfan_container">
         <div class="arfan_section_head">
           <span class="arfan_section_tag arfan_tag_light">PENAWARAN SPESIAL</span>
           <h2 class="arfan_section_title arfan_text_light">Promo &amp; Paket Hemat Arfan Roastery</h2>
-          <p class="arfan_section_sub arfan_text_muted_light">Salin kode promo berikut dan tunjukkan kepada barista kami saat pemesanan.</p>
+          <p class="arfan_section_sub arfan_text_muted_light">
+            Salin kode promo berikut dan tunjukkan kepada barista kami saat pemesanan.
+          </p>
         </div>
 
         <div class="arfan_promo_grid">
           <article class="arfan_promo_card">
             <span class="arfan_promo_badge">DISKON 25%</span>
             <h3 class="arfan_promo_title">Paket Morning Roast</h3>
-            <p class="arfan_promo_desc">Potongan 25% untuk semua menu berbasis espresso dan seduh manual setiap pukul 07.00 – 10.00 WIB.</p>
+            <p class="arfan_promo_desc">
+              Potongan 25% untuk semua menu berbasis espresso dan seduh manual setiap pukul 07.00 &ndash; 10.00 WIB.
+            </p>
             <div class="arfan_promo_code_box">
               <code class="arfan_code_text">ROASTPAGI</code>
               <button type="button" class="arfan_copy_btn" data-code="ROASTPAGI">Salin Kode</button>
@@ -133,7 +152,9 @@
           <article class="arfan_promo_card">
             <span class="arfan_promo_badge">HEMAT RP 15.000</span>
             <h3 class="arfan_promo_title">Paket Coffee &amp; Pastry Pairing</h3>
-            <p class="arfan_promo_desc">Dapatkan potongan langsung untuk pembelian 1 Kopi Susu Gula Aren Arfan + 1 Butter Croissant hangat.</p>
+            <p class="arfan_promo_desc">
+              Dapatkan potongan langsung untuk pembelian 1 Kopi Susu Gula Aren Arfan + 1 Butter Croissant hangat.
+            </p>
             <div class="arfan_promo_code_box">
               <code class="arfan_code_text">PAIRING20</code>
               <button type="button" class="arfan_copy_btn" data-code="PAIRING20">Salin Kode</button>
@@ -143,7 +164,9 @@
           <article class="arfan_promo_card">
             <span class="arfan_promo_badge">BELI 2 LEBIH HEMAT</span>
             <h3 class="arfan_promo_title">Paket Ngopi Berdua</h3>
-            <p class="arfan_promo_desc">Nikmati 2 minuman varian signature pilihan untuk menemani sesi diskusi atau kerja kelompok di kafe.</p>
+            <p class="arfan_promo_desc">
+              Nikmati 2 minuman varian signature pilihan untuk menemani sesi diskusi atau kerja kelompok di kafe.
+            </p>
             <div class="arfan_promo_code_box">
               <code class="arfan_code_text">NGOPIBERDUA</code>
               <button type="button" class="arfan_copy_btn" data-code="NGOPIBERDUA">Salin Kode</button>
@@ -153,6 +176,7 @@
       </div>
     </section>
 
+    <!-- 5. Galeri -->
     <section id="arfan_gallery" class="arfan_section arfan_page_view arfan_bg_cream">
       <div class="arfan_container">
         <div class="arfan_section_head">
@@ -182,21 +206,23 @@
       </div>
     </section>
 
+    <!-- 6. Reservasi & Acara -->
     <section id="arfan_events" class="arfan_section arfan_page_view">
       <div class="arfan_container arfan_events_grid">
         <div class="arfan_events_info">
           <span class="arfan_section_tag">ACARA &amp; RESERVASI</span>
           <h2 class="arfan_section_title">Jadwalkan Kunjungan atau Sesi Cupping</h2>
           <p class="arfan_paragraph">
-            Ingin mengadakan rapat kecil, kerja kelompok, atau mengikuti kelas pengenalan seduh manual akhir pekan? Amankan meja Anda lebih awal melalui formulir reservasi di samping.
+            Ingin mengadakan rapat kecil, kerja kelompok, atau mengikuti kelas pengenalan seduh manual akhir pekan?
+            Amankan meja Anda lebih awal melalui formulir reservasi di samping.
           </p>
           <div class="arfan_event_schedule">
             <div class="arfan_schedule_card">
-              <strong>Setiap Jumat • 19.30 WIB</strong>
+              <strong>Setiap Jumat &bull; 19.30 WIB</strong>
               <span>Sesi Public Cupping &amp; Mengenal Biji Sangrai Baru</span>
             </div>
             <div class="arfan_schedule_card">
-              <strong>Setiap Sabtu • 15.00 WIB</strong>
+              <strong>Setiap Sabtu &bull; 15.00 WIB</strong>
               <span>Lokakarya Dasar Seduh Manual V60 Bersama Head Barista</span>
             </div>
           </div>
@@ -225,7 +251,12 @@
           </div>
           <div class="arfan_form_group">
             <label for="arfan_book_note" class="arfan_label">Catatan Tambahan</label>
-            <input type="text" id="arfan_book_note" class="arfan_input" placeholder="Contoh: Dekat stopkontak / area non-smoking" />
+            <input
+              type="text"
+              id="arfan_book_note"
+              class="arfan_input"
+              placeholder="Contoh: Dekat stopkontak / area non-smoking"
+            />
           </div>
           <button type="submit" class="arfan_btn arfan_btn_primary arfan_btn_full">Konfirmasi Reservasi</button>
           <p id="arfan_booking_feedback" class="arfan_feedback_msg"></p>
@@ -233,19 +264,21 @@
       </div>
     </section>
 
+    <!-- 7. Kontak -->
     <section id="arfan_contact" class="arfan_section arfan_page_view arfan_bg_cream">
       <div class="arfan_container arfan_contact_grid">
         <div class="arfan_contact_info">
           <span class="arfan_section_tag">HUBUNGI KAMI</span>
           <h2 class="arfan_section_title">Kirim Pesan Langsung ke Pemilik Kafe</h2>
           <p class="arfan_paragraph">
-            Punya pertanyaan seputar pemesanan biji kopi sangrai, kerja sama acara, atau saran untuk <strong>Arfan Coffee &amp; Roastery</strong>? Silakan kirim pesan melalui formulir berikut.
+            Punya pertanyaan seputar pemesanan biji kopi sangrai, kerja sama acara, atau saran untuk
+            <strong>Arfan Coffee &amp; Roastery</strong>? Silakan kirim pesan melalui formulir berikut.
           </p>
           <ul class="arfan_contact_list">
             <li class="arfan_contact_item"><strong>Alamat:</strong> Jl. Siliwangi No. 48, Tasikmalaya, Jawa Barat</li>
             <li class="arfan_contact_item"><strong>WhatsApp:</strong> +62 812-3456-7890</li>
             <li class="arfan_contact_item"><strong>Email:</strong> halo@arfancoffeeroastery.id</li>
-            <li class="arfan_contact_item"><strong>Jam Operasional:</strong> Setiap Hari, 07.00 – 23.00 WIB</li>
+            <li class="arfan_contact_item"><strong>Jam Operasional:</strong> Setiap Hari, 07.00 &ndash; 23.00 WIB</li>
           </ul>
         </div>
 
@@ -261,11 +294,23 @@
           </div>
           <div class="arfan_form_group">
             <label for="arfan_contact_subject" class="arfan_label">Subjek Pesan</label>
-            <input type="text" id="arfan_contact_subject" class="arfan_input" placeholder="Pertanyaan / Kritik &amp; Saran / Pemesanan Biji Kopi" required />
+            <input
+              type="text"
+              id="arfan_contact_subject"
+              class="arfan_input"
+              placeholder="Pertanyaan / Kritik &amp; Saran / Pemesanan Biji Kopi"
+              required
+            />
           </div>
           <div class="arfan_form_group">
             <label for="arfan_contact_message" class="arfan_label">Isi Pesan</label>
-            <textarea id="arfan_contact_message" class="arfan_textarea" rows="4" placeholder="Tuliskan pesan Anda untuk pemilik website..." required></textarea>
+            <textarea
+              id="arfan_contact_message"
+              class="arfan_textarea"
+              rows="4"
+              placeholder="Tuliskan pesan Anda untuk pemilik website..."
+              required
+            ></textarea>
           </div>
           <button type="submit" class="arfan_btn arfan_btn_primary arfan_btn_full">Kirim Pesan Sekarang</button>
           <p id="arfan_contact_feedback" class="arfan_feedback_msg"></p>
@@ -274,6 +319,7 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer id="arfan_footer" class="arfan_footer">
     <div class="arfan_container arfan_footer_wrap">
       <p class="arfan_footer_copy">&copy; 2026 Arfan Coffee &amp; Roastery. Seluruh Hak Cipta Dilindungi.</p>
@@ -286,6 +332,7 @@
     </div>
   </footer>
 
+  <!-- Modal Pesanan -->
   <div id="arfan_cart_modal" class="arfan_modal" aria-hidden="true">
     <div class="arfan_modal_box">
       <div class="arfan_modal_head">
@@ -298,21 +345,31 @@
           <span>Total Estimasi:</span>
           <strong id="arfan_cart_total_price">Rp 0</strong>
         </div>
-        <button type="button" id="arfan_checkout_btn" class="arfan_btn arfan_btn_primary arfan_btn_full">Proses Pesanan Meja</button>
+        <button type="button" id="arfan_checkout_btn" class="arfan_btn arfan_btn_primary arfan_btn_full">
+          Proses Pesanan Meja
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- Modal Lightbox Galeri -->
   <div id="arfan_lightbox" class="arfan_modal" aria-hidden="true">
     <div class="arfan_lightbox_box">
-      <button type="button" id="arfan_close_lightbox" class="arfan_close_btn arfan_lightbox_close" aria-label="Tutup Preview">&times;</button>
+      <button
+        type="button"
+        id="arfan_close_lightbox"
+        class="arfan_close_btn arfan_lightbox_close"
+        aria-label="Tutup Preview"
+      >
+        &times;
+      </button>
       <img id="arfan_lightbox_img" src="" alt="Preview Galeri" class="arfan_lightbox_img" />
       <p id="arfan_lightbox_caption" class="arfan_lightbox_caption"></p>
     </div>
   </div>
 
+  <!-- Notifikasi Toast & Mobile Dock -->
   <div id="arfan_toast" class="arfan_toast" role="status" aria-live="polite"></div>
-
   <div id="arfan_mobile_dock" class="arfan_mobile_dock"></div>
 
   <script src="script.js"></script>
