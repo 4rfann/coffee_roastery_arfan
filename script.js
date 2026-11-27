@@ -5,7 +5,7 @@
 const arfanMenuData = [
   {
     id: 1,
-    name: "Kopi Susu Gula Aren Arfan",
+    name: "Kopi Susu Gula Aren",
     category: "coffee",
     categoryLabel: "Kopi & Espresso",
     price: 24000,
